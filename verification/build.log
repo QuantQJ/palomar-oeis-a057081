@@ -1,0 +1,22 @@
+⚠ [9047/9057] Built Challenge (14s)
+warning: Challenge.lean:55:8: declaration uses `sorry`
+warning: Challenge.lean:66:8: declaration uses `sorry`
+✔ [9049/9057] Built Statements (14s)
+ℹ [9051/9057] Built OeisA057081.Proof (14s)
+info: OeisA057081/Proof.lean:393:0: 'A057081.finite_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OeisA057081/Proof.lean:394:0: 'A057081.infinite_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OeisA057081/Proof.lean:395:0: 'A057081.bala' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OeisA057081/Proof.lean:396:0: 'A057081.a_eq_chebyshev' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OeisA057081/Proof.lean:397:0: 'A057081.seven_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [9052/9057] Built OeisA057081 (3.0s)
+✔ [9054/9057] Built Solution (4.0s)
+ℹ [9056/9057] Built Verify (3.9s)
+info: Verify.lean:100:0: 'Verify.A057081_nameLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:101:0: 'Verify.A057081_bala' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:102:0: 'Verify.A057081_finiteSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:103:0: 'Verify.A057081_infiniteSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:104:0: 'Verify.solution_finite_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:105:0: 'Verify.solution_infinite_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:106:0: 'OeisA057081.finite_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Verify.lean:107:0: 'OeisA057081.infinite_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (9057 jobs).

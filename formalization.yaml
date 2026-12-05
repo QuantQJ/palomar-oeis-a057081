@@ -1,0 +1,153 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "OEIS A057081: an alternating series of P. Bala with a shift r, in finite form with remainder and as a limit"
+  description: >-
+    OEIS A057081 is a(n) = U_{2n}(sqrt(11)/2) (Chebyshev polynomials of the second
+    kind): 1, 10, 89, 791, ..., with a(n) = 9*a(n-1) - a(n-2). Let s(k) = a(0) + ... +
+    a(k-1). The formalization proves, for all integers r, k, N >= 0, the identity
+    Sum_{n=1..N} (-1)^(n+1) * a(r+k*n)/(a(r+k*n)^2 - s(k)) = 1/(a(r) + a(r+k)) +
+    (-1)^(N+1)/(a(r+k*N) + a(r+k*(N+1))), and, for k >= 1, that the infinite alternating
+    sum converges to 1/(a(r) + a(r+k)). The case r = 0 of the limit is a conjecture of
+    Peter Bala (Jun 08 2025) in the entry, Sum_{n>=1} (-1)^(n+1)/(a(k*n) - s(k)/a(k*n))
+    = 1/(1 + a(k)); that case was proved in Lean earlier by another person (see
+    related_formalizations). The subject of this entry is the form with an arbitrary
+    shift r and the finite identity with its explicit remainder.
+  authors:
+    - "James Campbell Ross Stuart Kerr"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "James Campbell Ross Stuart Kerr"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11B39", "11B37"]
+
+sources:
+  - title: "OEIS A057081: Even-indexed Chebyshev U-polynomials evaluated at sqrt(11)/2 (sequence, and the conjecture of Peter Bala in its formula section)"
+    authors:
+      - "Wolfdieter Lang"
+    contributors:
+      - name: "Peter Bala"
+        role: "problem-proposer"
+    id: "https://oeis.org/A057081"
+    type: "other"
+    location: "https://oeis.org/A057081, formula section, lines signed Peter Bala, Jun 08 2025"
+    relationship: "adapts"
+    note: >-
+      Type: OEIS entry. The entry states, without proof: "Conjecture: for k >= 1,
+      Sum_{n >= 1} (-1)^(n+1)/(a(k*n) - s(k)/a(k*n)) = 1/(1 + a(k)) where s(k) = a(0)
+      + a(1) + ... + a(k-1)." (Peter Bala, Jun 08 2025; read on 2026-12-05). The Lean
+      theorems extend that line by a shift r >= 0 (the entry's statement is r = 0) and
+      give the partial sums in closed form, which is why the relationship is "adapts".
+      The proof is the Lean proof in this repository.
+
+related_formalizations:
+  - id: "https://github.com/QuantQJ/oeis-proofs/tree/68a3540e7bf787f7332b67f20e4e9f3a7b86cc0a/lean-verified"
+    relationship: "adapts"
+    note: >-
+      Source of the proof, by the same author. OeisA057081/Proof.lean is
+      lean-verified/Proofs/A057081.lean of that repository at the commit linked,
+      ported to Lean's module system with no change to statements or proofs
+      (PORTING.md). No written argument for these identities was found in comments.md
+      of that repository; the header comment of the proof file states them.
+  - id: "https://lefttosolve.com/p/oeis-a057081"
+    relationship: "independent"
+    note: >-
+      Lean proof of the conjecture of Peter Bala as printed in the entry, i.e. the
+      case r = 0 of the limit (credited on that page to treybeathard-jpg, 2026-11-28;
+      pull request 10467 of lefttosolve2/open-math-agents; the Lean statement there is
+      over the real numbers with a(n) = U_{2n}(sqrt(11)/2) and the summand
+      (-1)^(n+1)/(a(k*n) - s(k)/a(k*n))). Earlier than this repository. What is added
+      here is the shift r >= 0 and the finite identity with its remainder term; the
+      case r = 0 of OeisA057081.infinite_sum is the earlier result (Verify.lean
+      derives the printed form, Statements.A057081.Bala, which is not a compared
+      declaration). Not compiled or compared in Lean here.
+
+status:
+  scope: >-
+    Two theorems: the finite identity for all r, k, N >= 0 and the limit for all r >= 0
+    and k >= 1. The other formula lines of the entry are not addressed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: "OeisA057081.finite_sum"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: "comparator.json"
+    - declaration: "OeisA057081.infinite_sum"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI Codex (model version not recorded)", "Claude (via Claude Code)"]
+      framework: "n/a"
+      tool_setup: "AI coding agents working in a local Lean 4 / Mathlib checkout, directed by the author; the port to Lean's module system and the Challenge/Solution packaging were also done by an AI coding agent"
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    A mix of human direction and AI agents. The Lean proof was written by AI
+    coding agents and compiled locally. No written proof of this statement is
+    an approved comment of the OEIS entry.
+
+fidelity:
+  divergences: >-
+    (1) The entry has no shift: its statement is the case r = 0 of the limit, with value
+    1/(1 + a(k)) since a(0) = 1. The finite identity is not in the entry. (2) The
+    summand is written a/(a^2 - s(k)) where the entry writes 1/(a - s(k)/a); the two are
+    equal because a and a^2 - s(k) are nonzero (the proof module proves the printed form
+    for r = 0 as A057081.bala, and Verify.lean proves Statements.A057081.Bala). (3) The
+    sequence is defined by the recurrence of the entry's formula section, a(0) = 1, a(1)
+    = 10, a(n) = 9*a(n-1) - a(n-2), with integer values, not by the name line;
+    Verify.lean proves a(n) = U_{2n}(sqrt(11)/2) with Mathlib's Chebyshev polynomials
+    (Statements.A057081.NameLine), which is not a compared declaration of
+    comparator.json. (4) The sums are in the rational numbers, and the infinite sum is
+    the limit of the partial sums Sum_{n=1..N} in the usual topology of the rational
+    numbers. (5) The finite identity is stated also for k = 0, where s(0) = 0.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    No written proof of these statements has been reviewed or approved by OEIS editors.
+    The Lean statements have not been reviewed by a third party. Mechanical checks by
+    the author's tools are recorded in verification/: full build, axioms of the
+    theorems, keyword search, check of the port, and comparison of the elaborated
+    Challenge and Solution statements. Comparator was not run locally.
+
+alignment:
+  namespace: "OeisA057081"
+  statements:
+    - source: "Finite identity with a shift r (not in the entry; it implies the next statement)"
+      lean: "OeisA057081.finite_sum"
+      module: "Solution"
+      status: "proved"
+      note: "Partial sums in closed form, for all r, k, N >= 0; see fidelity.divergences."
+    - source: "OEIS A057081, formula section, conjecture of Peter Bala, Jun 08 2025, extended by a shift r"
+      lean: "OeisA057081.infinite_sum"
+      module: "Solution"
+      status: "proved"
+      note: "The entry is the case r = 0; summand written a/(a^2 - s(k)); see fidelity.divergences."
+
+acknowledgements: "Mathlib; the OEIS and its editors; Peter Bala for the conjecture and Wolfdieter Lang for the sequence; treybeathard-jpg for the earlier Lean proof of the conjecture as printed."
